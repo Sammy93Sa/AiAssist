@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DD_AGENT_HOST: datadog-agent
+      DD_ENV: ${DD_ENV:-dev}
+      DD_APPSEC_ENABLED: "true"
+      DD_APPSEC_AGENTIC_ONBOARDING: "true"
+      DD_SERVICE: "aiassist"
+      DD_APM_TRACING_ENABLED: "false"
+    depends_on:
+      - datadog-agent
+
+  datadog-agent:
+    image: gcr.io/datadoghq/agent:7
+    environment:
+      DD_API_KEY: ${DD_API_KEY:?Set DD_API_KEY in .env}
+      DD_SITE: ${DD_SITE:-datadoghq.com}
+      DD_APM_ENABLED: "true"
+      DD_APM_NON_LOCAL_TRAFFIC: "true"
