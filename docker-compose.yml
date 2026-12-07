@@ -4,6 +4,7 @@ services:
     ports:
       - "8080:8080"
     environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env}
       DD_AGENT_HOST: datadog-agent
       DD_ENV: ${DD_ENV:-dev}
       DD_APPSEC_ENABLED: "true"
